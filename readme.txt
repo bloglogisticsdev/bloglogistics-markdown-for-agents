@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, llms, discovery
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.3
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -157,6 +157,11 @@ This plugin is provided by BlogLogistics as part of an active hosting, maintenan
 This notice does not restrict any rights granted under the GPL-3.0-or-later licence.
 
 == Changelog ==
+
+= 2.6.2 =
+* Use the published Page identified by the main query for Posts-page discovery, including translated Posts archives.
+* Retain the configured Posts page as a fallback, with no language-specific URLs or multilingual-plugin dependency.
+* Preserve existing discovery exclusions and trusted Markdown mappings.
 
 = 2.6.1 =
 * Allow standard WordPress Administrators and Editors to manage, verify, and edit curated Markdown files while excluding Authors and lower roles.

@@ -198,7 +198,7 @@ final class BL_Markdown_For_Agents {
     }
 
     /**
-     * Output discovery markup for the current singular post/page.
+     * Output discovery markup for the current singular post/page or Posts page.
      *
      * No filesystem checks, directory scans, HTTP probes, or Markdown
      * generation occur on public page loads. WordPress normally primes post
@@ -256,6 +256,16 @@ final class BL_Markdown_For_Agents {
         }
 
         if ( is_home() ) {
+            // A translated Posts archive can be backed by a different Page
+            // from the default page_for_posts option. Use the main query's
+            // published Page when available; ordinary single-language sites
+            // resolve to their configured Posts page here as well.
+            $queried_page = get_queried_object();
+
+            if ( $queried_page instanceof WP_Post && 'page' === $queried_page->post_type && 'publish' === $queried_page->post_status ) {
+                return absint( $queried_page->ID );
+            }
+
             $posts_page_id = absint( get_option( 'page_for_posts', 0 ) );
 
             if ( $posts_page_id && 'publish' === get_post_status( $posts_page_id ) ) {
