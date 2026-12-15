@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       BlogLogistics Markdown for Agents
  * Plugin URI:        https://github.com/bloglogisticsdev/bloglogistics-markdown-for-agents
- * Description:       Advertises, validates, live-verifies, and safely edits user-curated Markdown companion files and llms.txt, with admin health checks and .htaccess compatibility.
- * Version:           2.6.2
+ * Description:       Advertises, validates, live-verifies, and safely edits user-curated Markdown companion files and llms.txt, with admin health checks, .htaccess compatibility and optional Agent Connect.
+ * Version:           2.7.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            BlogLogistics
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'BLOGLOGISTICS_MFA_VERSION', '2.6.2' );
+define( 'BLOGLOGISTICS_MFA_VERSION', '2.7.0' );
 define( 'BLOGLOGISTICS_MFA_SLUG', 'bloglogistics-markdown-for-agents' );
 define( 'BLOGLOGISTICS_MFA_FILE', __FILE__ );
 define( 'BLOGLOGISTICS_MFA_DIR', plugin_dir_path( __FILE__ ) );
@@ -51,3 +51,7 @@ require_once BLOGLOGISTICS_MFA_DIR . 'includes/class-bloglogistics-markdown-for-
 
 register_activation_hook( __FILE__, [ 'BL_Markdown_For_Agents', 'activate' ] );
 BL_Markdown_For_Agents::init();
+
+require_once BLOGLOGISTICS_MFA_DIR . 'includes/agent-connect/admin.php';
+add_action( 'plugins_loaded', [ 'BL_MFA_AC_Admin', 'boot' ], 20 );
+add_action( 'admin_post_bloglogistics_mfa_agent_connect_save', [ 'BL_MFA_AC_Admin', 'save' ] );

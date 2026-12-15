@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, llms, discovery
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.3
-Stable tag: 2.6.2
+Stable tag: 2.7.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,6 +34,12 @@ Pages that do not have a Markdown companion are automatically ignored.
 Version 2.2.0 added the Markdown Health Dashboard. Version 2.3.0 extended it with live endpoint verification, Markdown MIME-type checks, discovery-markup verification, incremental scanning, bulk management, server compatibility diagnostics, and `.htaccess` backup cleanup. Version 2.4.0 reorganized these tools into an easier tabbed interface. Version 2.4.1 separated Markdown file presence, live delivery, and HTML discovery. Version 2.4.2 fixed Posts-page discovery and reduced false severity from server-side cache/header discrepancies. Version 2.4.3 moved normal live endpoint verification into the authorised user's browser. Version 2.4.4 makes verification status conservative: saved results that need rechecking and browser/network request exceptions are shown as Not verified rather than false yellow Review findings, while successful redirects remain informational. Version 2.5.0 adds a deliberately simple text-only editor for existing Markdown companions and llms.txt, with backups, conflict detection, UTF-8 normalization, and atomic replacement. Version 2.6.0 adds WordPress-style pagination to the Pages and Posts lists. Version 2.6.1 hardens permissions, backups, release-manifest uploads, pagination preferences, and browser verification without adding public-page work.
 
 A specific page or post can also be excluded even when its Markdown file exists. The exclusion can be controlled either from BlogLogistics > Markdown for Agents or from the Markdown for Agents panel in the WordPress editor.
+
+== Agent Connect ==
+
+Version 2.7.0 adds an optional, administrator-only Agent Connect tab. It provides live llms.txt-based keyword search, public document retrieval, API discovery, MCP, WebMCP, Agent Skills, ARD and website-only Poppy discovery. The module is disabled by default. MCP and WebMCP can be switched independently. An optional setting extends existing discovery exclusions to the agent API and search. Local content health and public test links are provided.
+
+For migration, enable the bundled module and save settings before deactivating standalone Agent Connect. The bundled module will not register competing endpoints while the standalone module is loaded. Purge affected caches and verify public endpoints. See README.md for limits, scope and rollback instructions. Only list unrestricted public files in llms.txt; direct filesystem retrieval does not inherit server or CDN restrictions.
 
 == Editorial control ==
 
@@ -157,6 +163,11 @@ This plugin is provided by BlogLogistics as part of an active hosting, maintenan
 This notice does not restrict any rights granted under the GPL-3.0-or-later licence.
 
 == Changelog ==
+
+= 2.7.0 =
+* Bundle Agent Connect as an optional module with an administrator-only tab, independent MCP and WebMCP switches, optional shared exclusions, local health and endpoint test links.
+* Avoid duplicate public hooks when standalone Agent Connect is loaded.
+* Preserve existing curated content, metadata, settings, updater, and PHP 8.3 / WordPress 7.0 minimum requirements.
 
 = 2.6.2 =
 * Use the published Page identified by the main query for Posts-page discovery, including translated Posts archives.

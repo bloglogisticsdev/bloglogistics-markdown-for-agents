@@ -8,6 +8,19 @@ The plugin deliberately keeps editorial control with the site owner. It never ge
 
 Users create and curate those files themselves. Administrators and Editors can use the optional plain text editor for existing `llms.txt`, `/index.md`, and `/path/index.md` files. The editor saves only the text the authorised user explicitly enters; it does not create missing curated files or convert WordPress content into Markdown. Authors and lower roles cannot access the management screen. The plugin discovers existing files during an authorised scan, records the relationship in protected WordPress post metadata, validates local file health, and advertises eligible files on the corresponding HTML page.
 
+## Agent Connect (optional, since 2.7.0)
+
+The administrator-only **Agent Connect** tab bundles the former standalone Agent Connect plugin as an optional module. It is disabled by default. The original Overview, Pages, Posts, llms.txt and Server & .htaccess workflows remain independent.
+
+- Enable Agent Connect to publish native keyword search, the read-only document API, API Catalog, OpenAPI, Agent Skills, ARD and website-only Poppy discovery.
+- Independently enable MCP and WebMCP. MCP uses the existing stateless JSON Streamable HTTP implementation (protocol 2025-11-25, no SSE); WebMCP registers tools only in supporting browsers.
+- Optionally respect Markdown discovery exclusions for mapped posts and pages in the agent API, search and tools. Default off preserves the standalone module's explicit llms.txt allowlist policy. Exclusions are not access controls for directly served static files.
+- The local content health cards show listed, indexed, missing/unreadable, skipped and limited counts. Public endpoint links let you inspect actual live responses.
+
+Migration from standalone Agent Connect 0.2.1: back up the existing plugins, install 2.7.0 over Markdown for Agents, enable Agent Connect and save its settings, then deactivate the standalone plugin. The bundled module detects the standalone classes and will not register competing routes or scripts while they are loaded. Purge affected page/CDN caches, check the health and discovery endpoints and rerun your readiness scan. Do not delete your standalone backup until verification is complete. If rolling back, disable the bundled module before reactivating the standalone plugin.
+
+The same live llms.txt and physically stored same-origin public Markdown files are read on demand; no editorial files are created, rewritten or embedded. The existing limits of 300 documents, 256 KiB per document, 512 KiB index and 16 MiB total Markdown are retained. Agent Connect reads files directly; server/CDN access restrictions are not inherited. List only files intended for unrestricted anonymous public access. The optional exclusion setting is not a substitute for removing a private document from llms.txt and securing its direct URL. Ordinary HTML page loads do not read the Markdown collection. Content requests still read it in full; caching, rate limiting and a newer MCP protocol implementation are separate future improvements. No authentication or registration services are advertised. Agent Connect requires an origin-root home URL; subdirectory home URLs are not supported by this module. The minimum requirements remain WordPress 7.0 and PHP 8.3.
+
 ## Workflow
 
 1. Create a curated `/llms.txt`.
@@ -50,6 +63,7 @@ Version 2.4.0 reorganized the plugin into five WordPress-style tabs. Version 2.4
 - **Posts** shows only WordPress posts in the same focused interface.
 - **llms.txt** provides dedicated validation, warnings, and stored same-site Markdown-reference results.
 - **Server & .htaccess** contains technical server diagnostics, rule management, live server-rule checks, and backup cleanup.
+- **Agent Connect** (administrators only) contains optional agent protocols, local content health and endpoint tests.
 
 Pages and Posts can be filtered by **Needs attention**, **Missing**, **Stale**, **Encoding**, **Live delivery**, **Discovery**, or **Disabled**. Version 2.6.0 paginates each filtered list with WordPress-style First, Previous, Next, and Last controls, plus a 20/50/100 items-per-page selector remembered for each administrator. Row actions are focused on the Markdown layer: **Edit Markdown**, **View Markdown**, and **Verify**. WordPress Page/Post editing is intentionally left to the normal WordPress content screens. The plugin preserves the active tab, filter, page number, and per-page choice after administrator actions.
 

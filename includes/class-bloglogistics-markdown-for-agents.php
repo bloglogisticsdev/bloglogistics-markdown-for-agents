@@ -318,6 +318,14 @@ final class BL_Markdown_For_Agents {
      * Return the filesystem directory corresponding to the site's public root.
      * Used only during an explicit administrator scan.
      */
+    public static function agent_connect_public_root(): string {
+        return self::public_root();
+    }
+
+    public static function agent_connect_expected_url( int $post_id ): string {
+        return self::expected_markdown_url( $post_id );
+    }
+
     private static function public_root(): string {
         if ( ! function_exists( 'get_home_path' ) ) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -2799,11 +2807,11 @@ final class BL_Markdown_For_Agents {
     private static function settings_tab(): string {
         $tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview';
 
-        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server' ], true ) ) {
+        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server', 'agent-connect' ], true ) ) {
             return 'overview';
         }
 
-        return 'server' === $tab && ! current_user_can( self::SERVER_CAPABILITY ) ? 'overview' : $tab;
+        return in_array( $tab, [ 'server', 'agent-connect' ], true ) && ! current_user_can( self::SERVER_CAPABILITY ) ? 'overview' : $tab;
     }
 
     private static function settings_view(): string {
@@ -2871,7 +2879,7 @@ final class BL_Markdown_For_Agents {
         $paged           = max( 1, absint( $paged_source ) );
         $per_page        = absint( $per_page_source );
 
-        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server' ], true ) ) {
+        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server', 'agent-connect' ], true ) ) {
             $tab = $default_tab;
         }
 
@@ -3321,10 +3329,11 @@ final class BL_Markdown_For_Agents {
             'posts'    => sprintf( __( 'Posts (%d)', 'bloglogistics-markdown-for-agents' ), $post_count ),
             'llms'     => __( 'llms.txt', 'bloglogistics-markdown-for-agents' ),
             'server'   => __( 'Server & .htaccess', 'bloglogistics-markdown-for-agents' ),
+            'agent-connect' => __( 'Agent Connect', 'bloglogistics-markdown-for-agents' ),
         ];
 
         if ( ! current_user_can( self::SERVER_CAPABILITY ) ) {
-            unset( $tabs['server'] );
+            unset( $tabs['server'], $tabs['agent-connect'] );
         }
 
         echo '<nav class="nav-tab-wrapper bl-mfa-tabs" aria-label="' . esc_attr__( 'Markdown for Agents sections', 'bloglogistics-markdown-for-agents' ) . '">';
@@ -4364,6 +4373,8 @@ final class BL_Markdown_For_Agents {
             self::render_content_tab( 'post', 'posts', $view, $health, $live_items );
         } elseif ( 'llms' === $tab ) {
             self::render_llms_tab( $health );
+        } elseif ( 'agent-connect' === $tab ) {
+            BL_MFA_AC_Admin::render();
         } elseif ( 'server' === $tab ) {
             self::render_server_tab( $server, $htaccess_status, $backups );
         } else {
@@ -4788,7 +4799,7 @@ final class BL_Markdown_For_Agents {
         $tab  = isset( $context['tab'] ) ? sanitize_key( (string) $context['tab'] ) : 'overview';
         $view = isset( $context['view'] ) ? sanitize_key( (string) $context['view'] ) : 'all';
 
-        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server' ], true ) ) {
+        if ( ! in_array( $tab, [ 'overview', 'pages', 'posts', 'llms', 'server', 'agent-connect' ], true ) ) {
             $tab = 'overview';
         }
         if ( ! in_array( $view, [ 'all', 'attention', 'missing', 'stale', 'encoding', 'live', 'discovery', 'disabled' ], true ) ) {
