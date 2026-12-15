@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, llms, discovery
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.3
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -40,6 +40,10 @@ A specific page or post can also be excluded even when its Markdown file exists.
 Version 2.7.0 adds an optional, administrator-only Agent Connect tab. It provides live llms.txt-based keyword search, public document retrieval, API discovery, MCP, WebMCP, Agent Skills, ARD and website-only Poppy discovery. The module is disabled by default. MCP and WebMCP can be switched independently. An optional setting extends existing discovery exclusions to the agent API and search. Local content health and public test links are provided.
 
 For migration, enable the bundled module and save settings before deactivating standalone Agent Connect. The bundled module will not register competing endpoints while the standalone module is loaded. Purge affected caches and verify public endpoints. See README.md for limits, scope and rollback instructions. Only list unrestricted public files in llms.txt; direct filesystem retrieval does not inherit server or CDN restrictions.
+
+== DNS for AI Discovery (DNS-AID) ==
+
+Version 2.8.0 adds automatic cached DNS-AID diagnostics and copyable DNS setup instructions in the Agent Connect tab. Optional index maintenance updates an existing agent-discovery/index.json (or creates it in an existing safe writable directory), retaining custom entries and adding or removing recognised module resources according to settings. Existing files are backed up before changes. Both content inclusion choices always use llms.txt. The plugin does not provision DNS, certificates, subdomains or directories. See README.md for requirements and limitations.
 
 == Editorial control ==
 
@@ -163,6 +167,13 @@ This plugin is provided by BlogLogistics as part of an active hosting, maintenan
 This notice does not restrict any rights granted under the GPL-3.0-or-later licence.
 
 == Changelog ==
+
+= 2.8.0 =
+* Add cached DNS-AID checks for the agents hostname, root and WWW SVCB/HTTPS records, DNSSEC authentication and public discovery JSON.
+* Provide domain-specific Cloudflare-compatible DNS record instructions, with copy control and local directory checks.
+* Add optional automatic discovery index maintenance with preservation of custom resources and private backups before updates.
+* Replace the ambiguous content exclusion checkbox with two explicit llms.txt-based radio options while preserving saved settings.
+* Preserve PHP 8.3, WordPress 7.0 and the existing GitHub release and updater infrastructure.
 
 = 2.7.0 =
 * Bundle Agent Connect as an optional module with an administrator-only tab, independent MCP and WebMCP switches, optional shared exclusions, local health and endpoint test links.

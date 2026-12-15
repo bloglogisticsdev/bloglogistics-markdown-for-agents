@@ -322,6 +322,16 @@ final class BL_Markdown_For_Agents {
         return self::public_root();
     }
 
+    /** Use the existing private backup and atomic replacement workflow for the discovery index. */
+    public static function agent_connect_write_index( string $file, string $contents, string $original_hash ) {
+        $root = realpath( self::public_root() );
+        $expected = $root ? rtrim( $root, DIRECTORY_SEPARATOR ) . '/agent-discovery/index.json' : '';
+        if ( ! $expected || $file !== $expected || is_link( $file ) || is_link( dirname( $file ) ) || realpath( $file ) !== $expected ) {
+            return new WP_Error( 'unsafe_index_path', __( 'The discovery index path is unsafe. No file changed.', 'bloglogistics-markdown-for-agents' ) );
+        }
+        return self::write_text_file_safely( [ 'file' => $file, 'relative' => 'agent-discovery/index.json' ], $contents, $original_hash );
+    }
+
     public static function agent_connect_expected_url( int $post_id ): string {
         return self::expected_markdown_url( $post_id );
     }
@@ -814,7 +824,9 @@ final class BL_Markdown_For_Agents {
 
         $timestamp = wp_date( 'Ymd-His' );
         $hash      = substr( hash( 'sha256', wp_normalize_path( $file ) ), 0, 12 );
-        $backup    = $backup_dir . $safe_name . '-' . $timestamp . '-' . $hash . '.bak';
+        // Discovery index changes may be triggered several times within one second.
+        $suffix    = 'agent-discovery/index.json' === $relative ? '-' . bin2hex( random_bytes( 6 ) ) : '';
+        $backup    = $backup_dir . $safe_name . '-' . $timestamp . '-' . $hash . $suffix . '.bak';
 
         if ( ! @copy( $file, $backup ) ) {
             return new WP_Error( 'backup_failed', __( 'A backup could not be created, so the file was not changed.', 'bloglogistics-markdown-for-agents' ) );
@@ -886,6 +898,11 @@ final class BL_Markdown_For_Agents {
 
         if ( is_int( $permissions ) ) {
             @chmod( $temp, $permissions & 0777 );
+        }
+
+        if ( 'agent-discovery/index.json' === ( $target['relative'] ?? '' ) && ( is_link( $file ) || is_link( dirname( $file ) ) || @hash_file( 'sha256', $file ) !== $original_hash ) ) {
+            @unlink( $temp );
+            return new WP_Error( 'changed_on_disk', __( 'The file changed after the editor was opened. Your save was stopped to avoid overwriting newer changes. Reload the editor and try again.', 'bloglogistics-markdown-for-agents' ) );
         }
 
         if ( ! @rename( $temp, $file ) ) {

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 final class BL_MFA_AC_Admin {
     public const OPTION = 'bloglogistics_mfa_agent_connect';
-    private const DEFAULTS = [ 'enabled' => false, 'mcp' => true, 'webmcp' => true, 'respect_exclusions' => false ];
+    private const DEFAULTS = [ 'enabled' => false, 'mcp' => true, 'webmcp' => true, 'respect_exclusions' => false, 'dns_manage' => false ];
 
     public static function settings(): array {
         $stored = get_option( self::OPTION, [] );
@@ -62,8 +62,13 @@ final class BL_MFA_AC_Admin {
         foreach ( self::DEFAULTS as $key => $default ) {
             $settings[ $key ] = isset( $_POST[ $key ] ) && '1' === $_POST[ $key ];
         }
+        // Retain the existing boolean storage, but expose two explicit llms.txt policies.
+        $settings['respect_exclusions'] = isset( $_POST['content_policy'] ) && 'combined' === $_POST['content_policy'];
         // Saving an enabled setting is an explicit administrator decision to expose listed documents.
         update_option( self::OPTION, $settings, false );
+        BL_MFA_AC_DNS::schedule();
+        if ( $settings['dns_manage'] ) { BL_MFA_AC_DNS::sync(); }
+        delete_transient( BL_MFA_AC_DNS::CACHE );
         wp_safe_redirect( add_query_arg( [ 'page' => BLOGLOGISTICS_MFA_SLUG, 'tab' => 'agent-connect', 'ac_saved' => '1' ], admin_url( 'admin.php' ) ) );
         exit;
     }
@@ -89,16 +94,20 @@ final class BL_MFA_AC_Admin {
             'enabled' => [ __( 'Enable Agent Connect', 'bloglogistics-markdown-for-agents' ), __( 'Publish search, the read-only document API, API catalog, OpenAPI, Agent Skills, ARD and Poppy website discovery. Only enable if every included document is intended for anonymous public access.', 'bloglogistics-markdown-for-agents' ) ],
             'mcp' => [ __( 'Enable MCP server', 'bloglogistics-markdown-for-agents' ), __( 'Expose the stateless read-only MCP server and its discovery cards. Requires Agent Connect. Disabling removes MCP from the ARD manifest and documentation.', 'bloglogistics-markdown-for-agents' ) ],
             'webmcp' => [ __( 'Enable WebMCP', 'bloglogistics-markdown-for-agents' ), __( 'Register read-only browser tools where the browser supports WebMCP. Requires Agent Connect.', 'bloglogistics-markdown-for-agents' ) ],
-            'respect_exclusions' => [ __( 'Respect Markdown discovery exclusions', 'bloglogistics-markdown-for-agents' ), __( 'Also omit Markdown paths mapped to excluded posts and pages from agent search and retrieval. Off by default to preserve the existing llms.txt publication policy. This does not restrict direct access to static files.', 'bloglogistics-markdown-for-agents' ) ],
+            'dns_manage' => [ __( 'Automatically maintain the DNS-AID discovery index', 'bloglogistics-markdown-for-agents' ), __( 'Optional. Update agent-discovery/index.json when settings change and hourly via WordPress cron. Existing custom resources and agents are preserved. Requires the directory to be set up first. Does not modify DNS, llms.txt or Markdown files.', 'bloglogistics-markdown-for-agents' ) ],
         ];
         echo '<table class="form-table" role="presentation"><tbody>';
         foreach ( $options as $key => $labels ) {
             echo '<tr><th scope="row"><label for="blmfa-ac-' . esc_attr( $key ) . '">' . esc_html( $labels[0] ) . '</label></th><td><input type="checkbox" id="blmfa-ac-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="1" ' . checked( ! empty( $settings[ $key ] ), true, false ) . '><p class="description">' . esc_html( $labels[1] ) . '</p></td></tr>';
         }
-        echo '</tbody></table>';
+        echo '<tr><th scope="row">' . esc_html__( 'Agent Connect content inclusion policy', 'bloglogistics-markdown-for-agents' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Agent Connect content inclusion policy', 'bloglogistics-markdown-for-agents' ) . '</legend>';
+        echo '<label><input type="radio" name="content_policy" value="llms" ' . checked( empty( $settings['respect_exclusions'] ), true, false ) . '> <strong>' . esc_html__( 'Use llms.txt publication policy (default)', 'bloglogistics-markdown-for-agents' ) . '</strong></label><p class="description">' . esc_html__( 'Include all eligible Markdown documents listed in llms.txt, regardless of individual page or post discovery settings.', 'bloglogistics-markdown-for-agents' ) . '</p><br>';
+        echo '<label><input type="radio" name="content_policy" value="combined" ' . checked( ! empty( $settings['respect_exclusions'] ), true, false ) . '> <strong>' . esc_html__( 'Use llms.txt and WordPress discovery exclusions', 'bloglogistics-markdown-for-agents' ) . '</strong></label><p class="description">' . esc_html__( 'Include eligible Markdown documents listed in llms.txt, except those associated with pages or posts where Markdown discovery has been disabled.', 'bloglogistics-markdown-for-agents' ) . '</p>';
+        echo '<p>' . esc_html__( 'Both options always use llms.txt. Neither modifies llms.txt, deletes files or restricts direct access to static Markdown files.', 'bloglogistics-markdown-for-agents' ) . '</p></fieldset></td></tr></tbody></table>';
         submit_button();
         echo '</form>';
         echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Publication policy: llms.txt is the public allowlist. Agent Connect reads local files directly, so server or CDN access restrictions are not inherited. Never list private or restricted files. Authentication and agent registration are not implemented.', 'bloglogistics-markdown-for-agents' ) . '</p></div>';
+        BL_MFA_AC_DNS::render();
         if ( ! self::supported_site() ) { return; }
         self::load_public();
         $snapshot = BL_MFA_AC_Content::snapshot();

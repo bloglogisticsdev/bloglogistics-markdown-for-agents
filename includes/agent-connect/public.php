@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/content.php';
 final class BL_MFA_AC_Public {
-    const VERSION = '0.3.0';
+    const VERSION = '0.4.0';
     const PROTOCOL = '2025-11-25';
     const ROOT = '/.well-known/';
     public static function url($path = '/') { return home_url($path); }

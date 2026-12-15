@@ -1,3 +1,4 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: BlogLogistics Markdown for Agents 1.3.0\n"
@@ -6,10 +7,10 @@ msgstr ""
 "PO-Revision-Date: 2026-06-01 00:00+0000\n"
 "Last-Translator: BlogLogistics <support@bloglogistics.com>\n"
 "Language-Team: BlogLogistics\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Use the submenu items to manage BlogLogistics plugin settings."
 msgstr ""
@@ -17,7 +18,9 @@ msgstr ""
 msgid "Markdown for Agents"
 msgstr ""
 
-msgid "This plugin provides a Markdown-friendly homepage for agents, tools, and other clients that prefer machine-readable content."
+msgid ""
+"This plugin provides a Markdown-friendly homepage for agents, tools, and other clients that "
+"prefer machine-readable content."
 msgstr ""
 
 msgid "Settings saved."
@@ -41,7 +44,9 @@ msgstr ""
 msgid "Add discovery headers"
 msgstr ""
 
-msgid "Adds headers that tell agents where to find the Markdown homepage, canonical homepage, and sitemap."
+msgid ""
+"Adds headers that tell agents where to find the Markdown homepage, canonical homepage, and "
+"sitemap."
 msgstr ""
 
 msgid "Include homepage content"
@@ -71,13 +76,18 @@ msgstr ""
 msgid "Include website-use preferences from robots.txt"
 msgstr ""
 
-msgid "Shows the current Content-Signal preference from robots.txt when available. If the BlogLogistics robots.txt plugin manages that line, this plugin follows the value already published there instead of creating a separate setting."
+msgid ""
+"Shows the current Content-Signal preference from robots.txt when available. If the BlogLogistics "
+"robots.txt plugin manages that line, this plugin follows the value already published there "
+"instead of creating a separate setting."
 msgstr ""
 
 msgid "Recommended defaults"
 msgstr ""
 
-msgid "The recommended defaults keep all Markdown agent features turned on, list up to 20 pages, and follow the website-use preference already published in robots.txt."
+msgid ""
+"The recommended defaults keep all Markdown agent features turned on, list up to 20 pages, and "
+"follow the website-use preference already published in robots.txt."
 msgstr ""
 
 msgid "Save Settings"
@@ -115,3 +125,1781 @@ msgstr ""
 
 msgid "Robots policy"
 msgstr ""
+
+#: includes/agent-connect/admin.php:59
+msgid "You do not have permission to manage Agent Connect."
+msgstr ""
+
+#: includes/agent-connect/admin.php:79
+msgid "Agent Connect"
+msgstr ""
+
+#: includes/agent-connect/admin.php:80
+msgid ""
+"Read-only search, document retrieval and agent discovery for the public Markdown companions "
+"listed in llms.txt. No paid services or automatically generated editorial content."
+msgstr ""
+
+#: includes/agent-connect/admin.php:82
+msgid "Settings saved. Purge affected page and CDN caches after changes."
+msgstr ""
+
+#: includes/agent-connect/admin.php:85
+msgid ""
+"The standalone Agent Connect plugin is active. The bundled module will not register its endpoints"
+" or scripts until the standalone plugin is deactivated. Save your settings first, then deactivate"
+" the standalone plugin and verify the endpoints."
+msgstr ""
+
+#: includes/agent-connect/admin.php:88
+msgid ""
+"Agent Connect requires a site whose public home URL is at the origin root. Subdirectory routing "
+"is not supported; the module will remain inactive."
+msgstr ""
+
+#: includes/agent-connect/admin.php:90
+msgid "Bundled module status:"
+msgstr ""
+
+#: includes/agent-connect/admin.php:90
+msgid "Active"
+msgstr ""
+
+#: includes/agent-connect/admin.php:90
+msgid "Inactive"
+msgstr ""
+
+#: includes/agent-connect/admin.php:94
+msgid "Enable Agent Connect"
+msgstr ""
+
+#: includes/agent-connect/admin.php:94
+msgid ""
+"Publish search, the read-only document API, API catalog, OpenAPI, Agent Skills, ARD and Poppy "
+"website discovery. Only enable if every included document is intended for anonymous public "
+"access."
+msgstr ""
+
+#: includes/agent-connect/admin.php:95
+msgid "Enable MCP server"
+msgstr ""
+
+#: includes/agent-connect/admin.php:95
+msgid ""
+"Expose the stateless read-only MCP server and its discovery cards. Requires Agent Connect. "
+"Disabling removes MCP from the ARD manifest and documentation."
+msgstr ""
+
+#: includes/agent-connect/admin.php:96
+msgid "Enable WebMCP"
+msgstr ""
+
+#: includes/agent-connect/admin.php:96
+msgid "Register read-only browser tools where the browser supports WebMCP. Requires Agent Connect."
+msgstr ""
+
+#: includes/agent-connect/admin.php:97
+msgid "Automatically maintain the DNS-AID discovery index"
+msgstr ""
+
+#: includes/agent-connect/admin.php:97
+msgid ""
+"Optional. Update agent-discovery/index.json when settings change and hourly via WordPress cron. "
+"Existing custom resources and agents are preserved. Requires the directory to be set up first. "
+"Does not modify DNS, llms.txt or Markdown files."
+msgstr ""
+
+#: includes/agent-connect/admin.php:103
+msgid "Agent Connect content inclusion policy"
+msgstr ""
+
+#: includes/agent-connect/admin.php:104
+msgid "Use llms.txt publication policy (default)"
+msgstr ""
+
+#: includes/agent-connect/admin.php:104
+msgid ""
+"Include all eligible Markdown documents listed in llms.txt, regardless of individual page or post"
+" discovery settings."
+msgstr ""
+
+#: includes/agent-connect/admin.php:105
+msgid "Use llms.txt and WordPress discovery exclusions"
+msgstr ""
+
+#: includes/agent-connect/admin.php:105
+msgid ""
+"Include eligible Markdown documents listed in llms.txt, except those associated with pages or "
+"posts where Markdown discovery has been disabled."
+msgstr ""
+
+#: includes/agent-connect/admin.php:106
+msgid ""
+"Both options always use llms.txt. Neither modifies llms.txt, deletes files or restricts direct "
+"access to static Markdown files."
+msgstr ""
+
+#: includes/agent-connect/admin.php:109
+msgid ""
+"Publication policy: llms.txt is the public allowlist. Agent Connect reads local files directly, "
+"so server or CDN access restrictions are not inherited. Never list private or restricted files. "
+"Authentication and agent registration are not implemented."
+msgstr ""
+
+#: includes/agent-connect/admin.php:115
+msgid "Index available"
+msgstr ""
+
+#: includes/agent-connect/admin.php:115
+msgid "Yes"
+msgstr ""
+
+#: includes/agent-connect/admin.php:115
+msgid "No"
+msgstr ""
+
+#: includes/agent-connect/admin.php:116
+msgid "Listed documents"
+msgstr ""
+
+#: includes/agent-connect/admin.php:117
+msgid "Indexed documents"
+msgstr ""
+
+#: includes/agent-connect/admin.php:118
+msgid "Missing or unreadable"
+msgstr ""
+
+#: includes/agent-connect/admin.php:119
+msgid "Skipped or excluded"
+msgstr ""
+
+#: includes/agent-connect/admin.php:120
+msgid "Limit reached"
+msgstr ""
+
+#: includes/agent-connect/admin.php:122
+msgid "Local content health"
+msgstr ""
+
+#: includes/agent-connect/admin.php:122
+msgid ""
+"A fresh local snapshot, not a live HTTP verification. Reload this tab to refresh. Changes to "
+"listed files are read on demand."
+msgstr ""
+
+#: includes/agent-connect/admin.php:134
+msgid "Public endpoint tests"
+msgstr ""
+
+#: includes/agent-connect/admin.php:134
+msgid ""
+"Open these in a browser to inspect actual public responses. The MCP transport itself requires "
+"POST; the server card is a GET discovery endpoint."
+msgstr ""
+
+#: includes/agent-connect/admin.php:138
+msgid "Run Agent Readiness scan"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:111
+msgid "Automatic maintenance is off."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:112
+msgid ""
+"Index maintenance requires a single HTTPS site at the origin root, with no standalone Agent "
+"Connect conflict."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:114
+msgid "The agent-discovery directory is missing, unsafe or not writable. No file changed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:117
+msgid "The discovery index is not a regular file. No file changed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:121
+msgid "The existing index is invalid or too large. It has not been overwritten."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:126
+msgid "The generated index exceeds the safe size limit. No file changed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:129
+msgid "Discovery index is already up to date."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:137
+msgid "Could not create the discovery index."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:140
+msgid "Could not safely publish a new discovery index. No existing file was replaced."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:144
+msgid "Discovery index updated. Purge any CDN cache for the index if needed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:223
+msgid "Could not verify HTTPS from this server."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:225
+#, python-format
+msgid "HTTP %d; expected 200. Redirects are not followed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:228
+msgid "HTTPS responds, but the discovery JSON is invalid."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:229
+msgid "JSON is valid, but the HTTP Content-Type is not JSON."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:230
+msgid "Public JSON differs from the local index. Check the document root or CDN cache."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:231
+msgid "Valid discovery JSON over verified HTTPS."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:238
+msgid "Discovery directory"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:242
+msgid "Directory present (local check only)."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:242
+msgid "Not present; your certificate provider may create it when needed."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:244
+msgid "Local discovery index"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:244
+#, python-format
+msgid "%d resources"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:244
+msgid "Missing, unreadable or invalid."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:248
+msgid "Agents hostname"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:248
+msgid "No address verified. A proxied CNAME appears as addresses in public DNS."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:258
+msgid "Different from the suggested configuration: "
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:258
+msgid "No SVCB or HTTPS record found."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:258
+msgid "DNS lookup inconclusive."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:259
+msgid "DNSSEC"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:259
+msgid "Authenticated by a validating resolver (AD flag)."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:259
+msgid "Resolver did not authenticate this answer. Check DNSSEC at your provider and registrar."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:259
+msgid "No positive discovery answer to authenticate."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:263
+msgid "Hostname not verified; HTTPS not checked."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:274
+msgid "A DNS check is already running. Try again shortly."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:281
+msgid "DNS for AI Discovery (DNS-AID)"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:282
+msgid "DNS-AID checks require a public domain at the site origin root."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:285
+msgid "Index maintenance:"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:286
+msgid ""
+"Checks run automatically when this tab has no recent result, or when requested below. They never "
+"change DNS."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:289
+msgid "Check DNS and public index"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:290
+msgid "How to configure DNS-AID in Cloudflare"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:291
+msgid ""
+"Use the following records in your authoritative DNS zone. First configure the agents subdomain to"
+" serve the agent-discovery directory over HTTPS, with index.json as its directory index. Only "
+"publish the records when the service is ready. Existing records for other services must not be "
+"overwritten."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:294
+msgid "Suggested DNS records"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:294
+msgid "Copy DNS records"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:295
+msgid ""
+"Use Auto TTL or your provider default. For SVCB, the priority is 1 and the target is the agents "
+"hostname. The WWW record is an additional compatibility record. The CNAME assumes the canonical "
+"website hostname resolves to your hosting service. Verify DNSSEC with your DNS provider and "
+"registrar; do not change existing DS records blindly."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:296
+msgid ""
+"This is the BlogLogistics DNS-AID deployment pattern, not a universal requirement. DNS-AID "
+"remains an Internet-Draft. Other valid configurations may be reported as different from this "
+"pattern."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:296
+msgid "DNS-AID specification"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:297
+msgid "Open public discovery index"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Verified"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Review"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Not verified"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Checking DNS and HTTPS..."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "The check could not be completed. Try again."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Last checked:"
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Copied."
+msgstr ""
+
+#: includes/agent-connect/dns-aid.php:300
+msgid "Select and copy the records manually."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:330
+msgid "The discovery index path is unsafe. No file changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:570
+msgid "llms.txt was not found or is not readable."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:586
+msgid "The requested Markdown file is not a valid editable target."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:591
+msgid "The requested WordPress content is not an editable published Page or Post."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:596
+msgid "No scanned Markdown file is mapped to this content item."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:601
+msgid "The mapped Markdown file could not be resolved safely inside the public site root."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:607
+msgid "The Markdown file path could not be verified."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:717
+msgid "A private Markdown backup directory could not be created."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:832
+msgid "A backup could not be created, so the file was not changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:839
+msgid "The backup could not be verified, so the file was not changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:854
+msgid "The file or its directory is not writable. No changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:859
+msgid "The current file could not be read. No changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:863
+msgid ""
+"The file changed after the editor was opened. Your save was stopped to avoid overwriting newer "
+"changes. Reload the editor and try again."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:875
+msgid "The submitted text is not valid UTF-8. No changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:879
+msgid "The submitted file is larger than the plugin editing limit. No changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:890
+msgid "A temporary file could not be created. The original file was not changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:896
+msgid "The temporary file could not be written completely. The original file was not changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:910
+msgid "The edited file could not replace the original atomically. The original file was not changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1054
+msgid "File is not readable."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1055
+msgid "File size could not be determined."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1056
+msgid "File is larger than the 2 MB validation limit."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1057
+msgid "File contents could not be read."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1058
+msgid "File is not valid UTF-8."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1059
+msgid "Unicode replacement characters were detected."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1060
+msgid "Possible mojibake or double-encoded punctuation was detected."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1061
+msgid "UTF-8 BOM detected. The file is readable, but BOM-free UTF-8 is preferred."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1062
+msgid "Unknown encoding validation issue."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1077
+msgid "llms.txt could not be read for validation."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1078
+msgid "llms.txt is empty."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1079
+msgid "The first non-empty line is not an H1 heading. This is recommended for llms.txt."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1080
+msgid "llms.txt contains a UTF-8 BOM. It is readable, but BOM-free UTF-8 is preferred."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1083
+#, python-format
+msgid "Encoding: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1088
+#, python-format
+msgid "Referenced local Markdown file was not found: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1093
+#, python-format
+msgid "Duplicate link in llms.txt: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1096
+msgid "Unknown llms.txt validation issue."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1137
+msgid "No Content-Type header"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1142
+#, python-format
+msgid "Preferred (%s)"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1147
+#, python-format
+msgid "Usable, but text/markdown is preferred (%s)"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1150
+msgid "Content-Type was not reported to the verifier"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1153
+#, python-format
+msgid "Incorrect Markdown MIME type (%s)"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1161
+msgid "A stored page or Markdown URL is missing."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1162
+msgid "The WordPress page request failed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1163
+msgid "The Markdown request failed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1164
+msgid "The WordPress page did not return HTTP 200."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1165
+msgid "The Markdown file did not return HTTP 200."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1166
+msgid "The Markdown file returned an incorrect Content-Type."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1167
+msgid "The Markdown file returned HTTP 200, but the verifier did not receive a Content-Type header."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1168
+msgid ""
+"Cached Markdown headers appear stale; a fresh recheck returned the preferred text/markdown "
+"Content-Type."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1169
+msgid "The expected rel=\"alternate\" Markdown discovery link was not found."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1170
+msgid "A Markdown discovery link is still present even though discovery is disabled."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1171
+msgid "The expected llms.txt rel=\"describedby\" link was not found."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1172
+msgid "An llms.txt discovery link is present when it is not expected."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1173
+msgid "Cached HTML appears stale; current uncached HTML contains the expected discovery links."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1174
+msgid "Discovery could not be confirmed with a cache-busting recheck."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1175
+msgid "A live endpoint redirected before returning its final response."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1176
+msgid "Unknown live verification issue."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:1306
+msgid "The stored URL is not a same-site HTTP or HTTPS URL, so it was not requested."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2043
+msgid "The existing .htaccess file could not be backed up, so no changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2055
+msgid "The .htaccess backup could not be verified, so no changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2145
+msgid ""
+"The .htaccess rules are present, but no non-homepage Markdown file is currently recorded for an "
+"end-to-end live test. Run the Markdown scan after uploading Markdown files."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2177
+#, python-format
+msgid "The .htaccess rules are present, but the public HTML verification request failed: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2198
+#, python-format
+msgid "The HTML page responded, but the Markdown verification request failed: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2211
+msgid ""
+"Live verification passed: the WordPress page and Markdown file returned HTTP 200, and the "
+"Markdown file returned the preferred text/markdown Content-Type."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2215
+msgid ""
+"Live verification did not pass. The WordPress page returned HTTP %1$d and the Markdown file "
+"returned HTTP %2$d."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2226
+#, python-format
+msgid ""
+"Both endpoints returned HTTP 200, but the Markdown MIME rule is not live yet. The Markdown file "
+"returned: %s."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2276
+msgid ""
+"This server does not appear to use Apache-compatible .htaccess rules. No .htaccess file was "
+"changed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2288
+msgid ""
+"The website .htaccess file is not readable, so the required Markdown rules could not be checked "
+"or installed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2298
+msgid "The website .htaccess file could not be read, so no changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2314
+msgid "The website .htaccess file is not writable. No changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2322
+msgid "The website root is not writable, so the required Markdown .htaccess rules could not be created."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2353
+msgid ""
+"The required Markdown rules could not be written to .htaccess. The original file was restored "
+"when possible."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2374
+msgid "The .htaccess write could not be verified. The original file was restored when possible."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2386
+msgid ""
+"The Markdown permalink compatibility and MIME rules were added to .htaccess and confirmed in the "
+"saved file."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2388
+msgid ""
+"The Markdown permalink compatibility rule was added to .htaccess and confirmed in the saved file."
+" An equivalent Markdown MIME rule was already present and was not duplicated."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2390
+msgid ""
+"The Markdown MIME rule was added to .htaccess and confirmed in the saved file. An equivalent "
+"permalink compatibility rule was already present and was not duplicated."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2392
+msgid ""
+"Equivalent Markdown permalink compatibility and MIME rules are already present in .htaccess. No "
+"changes were made."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2439
+msgid "BlogLogistics Markdown for Agents:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2445
+#, python-format
+msgid "Backup created: %s."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2814
+msgid "Browser verification is starting..."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2815
+msgid "Browser verification: %1$d of %2$d checked."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2816
+msgid "Browser verification finished. Saving results..."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2817
+msgid "Browser verification could not be completed. Reload the page and try again."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:2818
+msgid "No Markdown files are available for live verification."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3228
+msgid "HTML %1$d; Markdown %2$d"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3238
+#, python-format
+msgid "Cached MIME headers appear stale; fresh recheck: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3239
+msgid "text/markdown confirmed"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3242
+msgid "Content-Type was not returned to the server-side verifier; the Markdown file is reachable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3270
+msgid "Discovery is disabled; current HTML no longer advertises the links, but cached HTML appears stale"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3273
+msgid "Discovery is disabled, but discovery links are still present in live HTML"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3275
+msgid "Discovery is disabled and no plugin discovery links were found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3280
+msgid "Markdown discovery found in current HTML; cached HTML was stale"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3283
+msgid "Markdown discovery found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3284
+msgid "Markdown discovery missing"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3290
+msgid "llms.txt discovery found in current HTML; cached HTML was stale"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3293
+msgid "llms.txt discovery found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3294
+msgid "llms.txt discovery missing"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3297
+msgid "llms.txt discovery is not expected because llms.txt was not detected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3301
+msgid "Cache-busting recheck could not be completed"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3344
+msgid "Overview"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3345
+#, python-format
+msgid "Pages (%d)"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3346
+#, python-format
+msgid "Posts (%d)"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3347
+msgid "llms.txt"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3348
+msgid "Server & .htaccess"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3356
+msgid "Markdown for Agents sections"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3375
+msgid "Scan Changes and Refresh Health"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3376
+msgid "Force Full Rescan"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3388
+msgid "Run Live Endpoint Verification"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3423
+msgid "Markdown Health Dashboard"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3424
+msgid "Status key:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3425
+msgid "Healthy"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3426
+msgid "Problem"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3428
+msgid "Not applicable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3432
+msgid ""
+"Run the Markdown scan to populate health information. The scan checks Markdown file presence, "
+"freshness, UTF-8 encoding, common mojibake patterns, and llms.txt references without changing "
+"your Markdown content."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3437
+msgid "Pages"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3440
+msgid "Open Pages"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3441
+msgid "Not scanned yet"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3441
+msgid "No saved issues"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3444
+msgid "Posts"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3447
+msgid "Open Posts"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3451
+msgid "Markdown files found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3455
+#, python-format
+msgid "Pages %d"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3456
+#, python-format
+msgid "Posts %d"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3460
+msgid "Missing Markdown files"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3469
+msgid "Possibly stale"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3478
+msgid "Encoding findings"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3491
+msgid "Live delivery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3498
+msgid "Not live-verified yet"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3498
+msgid "Re-verification required"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3498
+msgid "HTML, Markdown, and MIME delivery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3501
+msgid "Discovery checks"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3508
+msgid "Checks discovery links in the live HTML head"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3511
+msgid "Discovery disabled"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3518
+msgid "Intentional exclusions are not errors"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3527
+msgid "Valid with warnings"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3533
+msgid "Open llms.txt"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3542
+msgid "Server rules"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3545
+msgid "Open server tools"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3546
+msgid "2 managed rule groups expected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3546
+msgid "Server-level configuration may be required"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3552
+msgid "Last scan:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3552
+msgid "Not yet scanned"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3553
+msgid "Last live verification:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3553
+msgid "Not yet run"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3557
+msgid ""
+"The incremental scan performs local authorised-user checks. Live verification runs public "
+"requests from your browser, then securely stores the observed status, headers, and discovery "
+"results. Neither operation runs during normal public page loads."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3559
+msgid "How it works"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3561
+msgid "Create and maintain your curated /llms.txt and Markdown files."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3562
+msgid ""
+"For a normal page such as /about-us/, place its Markdown file at /about-us/index.md. The homepage"
+" Markdown file is /index.md."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3563
+msgid ""
+"Run the incremental scan after files or WordPress content change. Use Force Full Rescan when "
+"every Markdown file should be re-read."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3564
+msgid ""
+"Use the Pages and Posts tabs to review health, filter problems, change discovery settings, or "
+"verify selected content."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3565
+msgid "Use the llms.txt and Server & .htaccess tabs for focused validation and technical diagnostics."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3590
+msgid "Items per page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3596
+msgid "Apply"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3612
+msgid "First page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3613
+msgid "Previous page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3620
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3626
+msgid "Next page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3627
+msgid "Last page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3651
+msgid "All"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3652
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3653
+msgid "Missing"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3654
+msgid "Stale"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3655
+msgid "Encoding"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3657
+msgid "Discovery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3658
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3678
+msgid ""
+"Review Markdown health and discovery settings here. Markdown File tells you whether the curated "
+"/index.md file exists. Live Delivery uses your browser to check whether the public HTML page and "
+"Markdown file load correctly and whether Markdown is served with the expected MIME type."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3679
+msgid ""
+"Discovery is a separate check of the HTML <head>: it confirms whether the page advertises its "
+"Markdown file and llms.txt using discovery links. A Markdown file can be perfectly reachable even"
+" when discovery markup is missing or stale in cached HTML."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3680
+msgid ""
+"Large lists are paginated. Choose 20, 50, or 100 items per page; your choice is remembered for "
+"your administrator account."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3694
+msgid "No published content exists in this section."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3700
+msgid "No items match this filter."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3722
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3723
+msgid "Enable discovery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3724
+msgid "Disable discovery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3725
+msgid "Force revalidate selected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3726
+msgid "Live verify selected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3730
+msgid "Select all visible items"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3731
+msgid "Title"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3732
+msgid "Markdown File"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3733
+msgid "Freshness"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3735
+msgid "Live Delivery"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3770
+#, python-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3777
+msgid "Edit Markdown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3778
+msgid "View Markdown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3779
+msgid "Verify"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3788
+msgid "Markdown file found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3790
+msgid "No Markdown file; discovery is disabled"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3792
+msgid "Markdown file missing"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3798
+msgid "No Markdown file to compare"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3802
+msgid "WordPress content is newer than Markdown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3808
+msgid "Current by timestamp"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3814
+msgid "No Markdown file to validate"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3822
+msgid "Valid UTF-8, but a BOM was detected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3824
+msgid "Valid UTF-8"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3826
+msgid "unchanged result reused"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3834
+msgid "No Markdown file to verify"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3841
+msgid ""
+"Saved verification is from an earlier verifier or content state. Run live verification to refresh"
+" it."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3849
+msgid "The browser could not complete the public verification request."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3864
+msgid "A usable, non-preferred Markdown MIME type was returned."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3879
+msgid "Not advertised without a Markdown file"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3882
+msgid "Discovery disabled by choice; not live-verified yet"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3886
+msgid "Discovery could not be checked because the HTML page did not return HTTP 200"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3891
+msgid ""
+"Saved discovery verification is from an earlier verifier or content state. Run live verification "
+"to refresh it."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3921
+msgid "Save Discovery Choices"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3944
+msgid ""
+"This tab validates your user-managed llms.txt file. The plugin never generates or curates its "
+"contents automatically; the optional plain editor saves only what the authorised user explicitly "
+"enters."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3949
+msgid "Edit llms.txt"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3950
+msgid "View llms.txt"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3955
+msgid "File"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3955
+msgid "Present"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3956
+msgid "Validation problems"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3956
+msgid "Validation passed"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3958
+msgid "Valid UTF-8 with BOM warning"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3959
+msgid "Local Markdown links"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3959
+msgid "No broken local references"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3960
+msgid "Duplicate links"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3960
+msgid "Review duplicate entries"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3960
+msgid "No duplicates detected"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3966
+msgid "Run the Markdown scan to validate llms.txt and populate its local-reference table."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3971
+msgid "Problems:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3980
+msgid "Review:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3989
+msgid "Local Markdown References"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3992
+msgid ""
+"Reference details were not stored by the previous plugin version. Run the scan once with v2.4.0 "
+"to populate this table."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3994
+msgid "No same-site Markdown links were found in llms.txt."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3999
+msgid "Markdown reference"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:3999
+msgid "Status"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4006
+msgid "Local file found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4006
+msgid "Local file not found"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4025
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4038
+msgid ""
+"Technical diagnostics and server-rule management live here so everyday Pages and Posts work "
+"remains uncluttered."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4041
+msgid "Server"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4041
+msgid "Detected server family"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4042
+msgid ".htaccess"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4042
+msgid "Available and writable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4042
+msgid "Available but not writable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4042
+msgid "Not used by this server"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4043
+msgid "Permalink rule"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4043
+msgid "Present and verified"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4044
+msgid "Markdown MIME rule"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4047
+msgid "Server Compatibility"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4049
+msgid "Detected server"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4054
+msgid ".htaccess automation"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4054
+msgid "Supported"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4054
+msgid "Manual server configuration required"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4055
+msgid "mod_rewrite"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4056
+msgid "mod_mime"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4057
+msgid ".htaccess writable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4057
+msgid "Writable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4057
+msgid "Not writable"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4061
+msgid ""
+"This server does not use Apache .htaccess rules. The plugin will not try to install the permalink"
+" compatibility or Markdown MIME rules. Equivalent configuration must be set at the web-server "
+"level."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4064
+msgid "WordPress / Markdown .htaccess Rules"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4065
+msgid ""
+"On Apache-compatible servers, the plugin maintains the permalink compatibility rule and the UTF-8"
+" text/markdown MIME rule. Equivalent manually added directives are detected wherever they appear "
+"and are never duplicated."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4067
+msgid "Permalink compatibility rule"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4070
+msgid "Most recent backup"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4083
+msgid "Live server-rule test"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4085
+msgid "Waiting for a detected non-homepage Markdown file"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4088
+msgid "Last .htaccess check"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4091
+msgid "Status message"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4100
+msgid "Install / Repair and Verify .htaccess Rules"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4102
+msgid ""
+"Before adding a genuinely missing rule to an existing .htaccess file, the plugin creates a "
+"timestamped backup. Existing equivalent directives are left untouched."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4104
+msgid ".htaccess Backup Management"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4106
+msgid "No plugin-created .htaccess backups were found."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4112
+#, python-format
+msgid "%d plugin-created .htaccess backups are present. Cleanup always preserves the newest three."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4116
+msgid "Backup"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4116
+msgid "Created"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4116
+msgid "Size"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4116
+msgid "Retention"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4118
+msgid "Protected newest backup"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4118
+msgid "Eligible for cleanup"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4127
+msgid "Delete Old Backups, Keep Newest 3"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4147
+msgid "Back"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4154
+msgid "The file could not be read."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4167
+#, python-format
+msgid "Edit Markdown: %s"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4172
+msgid ""
+"This edits the actual curated text file only. It does not change the WordPress Page or Post and "
+"does not generate content from WordPress."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4176
+msgid "Last modified:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4179
+msgid "Size:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4181
+msgid "Writable:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4185
+msgid ""
+"This file or its directory is not writable. The editor is read-only until server permissions are "
+"corrected."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4200
+msgid "Text file contents"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4205
+msgid "Save llms.txt"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4205
+msgid "Save Markdown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4207
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4214
+msgid "Simple Markdown"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4215
+msgid "Keep formatting simple and readable. These are the most useful forms for curated AI-facing text:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4218
+msgid ""
+"For llms.txt, use clear headings, short descriptions, and direct Markdown links to the curated "
+"Markdown resources you want agents to discover."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4229
+msgid "You do not have permission to edit Markdown files."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4248
+msgid "Markdown file was not changed"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4248
+msgid ""
+"Use your browser Back button to return to the editor. Your submitted text may still be available "
+"there."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4249
+msgid "Save stopped"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4301
+msgid "Editorial control stays with you."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4302
+msgid ""
+"This plugin never generates or rewrites your curated content automatically. Its optional plain "
+"text editor saves only the Markdown or llms.txt text that an authorised administrator or editor "
+"explicitly enters."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4306
+msgid ""
+"Text file saved. A timestamped backup of the previous file was created and local health data was "
+"refreshed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4315
+msgid ""
+"Scan complete. Checked %1$d published posts/pages, detected %2$d Markdown files, removed %3$d "
+"stale Markdown URL fields, validated %4$d changed files, and reused %5$d unchanged validation "
+"results."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4324
+msgid "Discovery choices saved."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4329
+msgid "Disabled discovery for selected items."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4330
+msgid "Enabled discovery for selected items."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4331
+msgid "Revalidated selected items."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4332
+msgid "Ran live verification for selected items."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4333
+msgid "Bulk action completed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4336
+#, python-format
+msgid "Items affected: %d."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4348
+msgid ""
+"Live verification complete. Checked %1$d Markdown files: %2$d healthy, %3$d for review, %4$d with"
+" problems, and %5$d not verified."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4356
+msgid "The run reached the per-run verification limit."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4365
+msgid ""
+"Backup cleanup complete. Deleted %1$d old backups, retained %2$d newest backups, and %3$d "
+"deletions failed."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4407
+msgid "You do not have permission to scan Markdown files."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4443
+msgid "You do not have permission to manage the .htaccess Markdown rules."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4471
+msgid "You do not have permission to run live Markdown verification."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4479
+msgid "The browser verification request expired. Start the verification again."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4681
+msgid "You do not have permission to save live Markdown verification."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4734
+msgid "No browser result was returned for this item."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4894
+msgid "The selected content could not be verified."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4914
+msgid "You do not have permission to clean up .htaccess backups."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:4940
+msgid "You do not have permission to change Markdown discovery settings."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5082
+msgid "Markdown file detected:"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5085
+msgid "No Markdown file is currently recorded for this content."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5086
+msgid ""
+"Create the curated index.md file yourself, then run BlogLogistics > Markdown for Agents > Scan "
+"Changes and Refresh Health."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5089
+msgid "Do not advertise Markdown or llms.txt from this page"
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5090
+msgid ""
+"This preference is independent of whether the Markdown file exists and remains in effect until "
+"you change it."
+msgstr ""
+
+#: includes/class-bloglogistics-markdown-for-agents.php:5093
+msgid "Stored custom field:"
+msgstr ""
+

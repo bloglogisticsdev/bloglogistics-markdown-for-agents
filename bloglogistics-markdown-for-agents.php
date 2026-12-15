@@ -3,7 +3,7 @@
  * Plugin Name:       BlogLogistics Markdown for Agents
  * Plugin URI:        https://github.com/bloglogisticsdev/bloglogistics-markdown-for-agents
  * Description:       Advertises, validates, live-verifies, and safely edits user-curated Markdown companion files and llms.txt, with admin health checks, .htaccess compatibility and optional Agent Connect.
- * Version:           2.7.0
+ * Version:           2.8.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            BlogLogistics
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'BLOGLOGISTICS_MFA_VERSION', '2.7.0' );
+define( 'BLOGLOGISTICS_MFA_VERSION', '2.8.0' );
 define( 'BLOGLOGISTICS_MFA_SLUG', 'bloglogistics-markdown-for-agents' );
 define( 'BLOGLOGISTICS_MFA_FILE', __FILE__ );
 define( 'BLOGLOGISTICS_MFA_DIR', plugin_dir_path( __FILE__ ) );
@@ -55,3 +55,9 @@ BL_Markdown_For_Agents::init();
 require_once BLOGLOGISTICS_MFA_DIR . 'includes/agent-connect/admin.php';
 add_action( 'plugins_loaded', [ 'BL_MFA_AC_Admin', 'boot' ], 20 );
 add_action( 'admin_post_bloglogistics_mfa_agent_connect_save', [ 'BL_MFA_AC_Admin', 'save' ] );
+
+require_once BLOGLOGISTICS_MFA_DIR . 'includes/agent-connect/dns-aid.php';
+add_action( 'admin_init', [ 'BL_MFA_AC_DNS', 'schedule' ] );
+add_action( BL_MFA_AC_DNS::CRON, [ 'BL_MFA_AC_DNS', 'sync' ] );
+add_action( 'wp_ajax_bloglogistics_mfa_dns_check', [ 'BL_MFA_AC_DNS', 'ajax' ] );
+register_deactivation_hook( __FILE__, [ 'BL_MFA_AC_DNS', 'unschedule' ] );

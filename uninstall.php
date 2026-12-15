@@ -21,3 +21,9 @@ delete_post_meta_by_key( 'bloglogistics_markdown_disabled' );
 delete_metadata( 'user', 0, 'bloglogistics_mfa_items_per_page', '', true );
 
 delete_option( 'bloglogistics_mfa_agent_connect' );
+
+wp_clear_scheduled_hook( 'bloglogistics_mfa_dns_index_sync' );
+delete_option( 'bloglogistics_mfa_dns_managed' );
+delete_option( 'bloglogistics_mfa_dns_sync_result' );
+delete_transient( 'bloglogistics_mfa_dns_checks' );
+delete_transient( 'bloglogistics_mfa_dns_checks_busy' );
