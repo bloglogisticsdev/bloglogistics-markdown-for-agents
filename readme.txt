@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, llms, discovery
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.3
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -167,6 +167,10 @@ This plugin is provided by BlogLogistics as part of an active hosting, maintenan
 This notice does not restrict any rights granted under the GPL-3.0-or-later licence.
 
 == Changelog ==
+
+= 2.8.3 =
+* Fix unreadable notification text in Night View across all settings tabs, including WordPress and other plugin notices above the settings wrapper.
+* Apply readable foreground, links, code and dismissal icons to standard and legacy admin notices, preserving severity colours and limiting styling to the Markdown for Agents screen.
 
 = 2.8.2 =
 * Add a scoped Night View with a #222222 background, readable typography, blue accents, dark editors, tables, controls and accessible status indicators across all plugin settings tabs.

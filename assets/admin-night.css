@@ -6,6 +6,8 @@ body.bl-mfa-night-view #wpbody-content { background: #222222; }
 body.bl-mfa-night-view #wpfooter { color: #b9bfc8; }
 body.bl-mfa-night-view #wpfooter a { color: #9bcaff; }
 
+/* Notices can be rendered outside the plugin wrapper by WordPress. */
+body.bl-mfa-night-view,
 .bl-mfa-wrap {
     --mfa-bg: #222222;
     --mfa-panel: #2b2b2b;
@@ -21,6 +23,8 @@ body.bl-mfa-night-view #wpfooter a { color: #9bcaff; }
     --mfa-success: #a3dfba;
     --mfa-warning: #f4d18d;
     --mfa-danger: #ffb0b0;
+}
+.bl-mfa-wrap {
     color-scheme: dark;
     color: var(--mfa-text);
     background: var(--mfa-bg);
@@ -126,13 +130,40 @@ body.bl-mfa-night-view #wpfooter a { color: #9bcaff; }
 .bl-mfa-wrap .bl-mfa-code-wrap { overflow-wrap:anywhere; }
 
 /* Notices, code and the editor. */
-.bl-mfa-wrap .notice { background:var(--mfa-panel); color:var(--mfa-text); border:1px solid var(--mfa-border); border-left:4px solid #81b5e8; border-radius:6px; box-shadow:none; margin:14px 0; padding:6px 14px; }
-.bl-mfa-wrap .notice-success { border-left-color:#87cfa0; }
-.bl-mfa-wrap .notice-warning { border-left-color:#e9be73; }
-.bl-mfa-wrap .notice-error { border-left-color:#ee9393; }
+/* WordPress may print notices before the settings wrapper or move them inside
+ * it. Some admin styles give notice paragraphs and labels their own dark
+ * foreground, so setting only the parent colour does not guarantee contrast.
+ * Keep the overrides local to this screen, including legacy notice classes. */
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) {
+    background-color:var(--mfa-panel) !important;
+    color:var(--mfa-text) !important;
+    border-color:var(--mfa-border);
+    border-left:4px solid #81b5e8;
+    border-radius:6px;
+    box-shadow:none;
+}
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag):is(.notice-success, .updated) { border-left-color:#87cfa0; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag):is(.notice-warning, .update-nag) { border-left-color:#e9be73; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag):is(.notice-error, .error) { border-left-color:#ee9393; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) :is(p, strong, b, em, i, small, span, ul, ol, li, label, h1, h2, h3, h4, h5, h6) {
+    color:inherit !important;
+}
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) a:not(.button) {
+    color:var(--mfa-blue) !important;
+    text-underline-offset:3px;
+}
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) a:not(.button):hover { color:#d0e7ff !important; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) :is(code, pre, kbd) {
+    background:var(--mfa-field);
+    color:#dce5f0 !important;
+}
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) a:not(.button) code { color:inherit !important; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) .notice-dismiss::before { color:var(--mfa-muted) !important; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) .notice-dismiss:hover::before,
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) .notice-dismiss:focus-visible::before { color:var(--mfa-text) !important; }
+body.bl-mfa-night-view #wpbody-content :is(.notice, div.updated, div.error, .update-nag) :is(a, button):focus-visible { outline:2px solid var(--mfa-focus); outline-offset:3px; }
+.bl-mfa-wrap .notice { margin:14px 0; padding:6px 14px; }
 .bl-mfa-wrap .notice.is-dismissible { padding-right:38px; }
-.bl-mfa-wrap .notice-dismiss::before { color:var(--mfa-muted); }
-.bl-mfa-wrap .notice-dismiss:hover::before { color:var(--mfa-text); }
 .bl-mfa-wrap code, .bl-mfa-wrap pre { background:var(--mfa-field); color:#dce5f0; border-radius:3px; }
 .bl-mfa-wrap a code { color:var(--mfa-blue); }
 .bl-mfa-wrap pre { padding:12px; border:1px solid var(--mfa-border); overflow:auto; }

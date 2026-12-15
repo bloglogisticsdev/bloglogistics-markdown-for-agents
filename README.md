@@ -23,7 +23,7 @@ The same live llms.txt and physically stored same-origin public Markdown files a
 
 ## Administration appearance
 
-Since 2.8.2, Night View is the default appearance for all Markdown for Agents settings tabs and its text editors. It uses a `#222222` background with accessible text, blue accents and distinct status colours. It does not restyle the public site, other WordPress administration pages or the WordPress post editor.
+Since 2.8.2, Night View is the default appearance for all Markdown for Agents settings tabs and its text editors. It uses a `#222222` background with accessible text, blue accents and distinct status colours. It does not restyle the public site, other WordPress administration pages or the WordPress post editor. Since 2.8.3, Night View also explicitly styles notification text, links, code and dismissal icons, including standard WordPress and third-party admin notices above the plugin interface.
 
 ## DNS for AI Discovery (DNS-AID), since 2.8.0
 
