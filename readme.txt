@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, llms, discovery
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.3
-Stable tag: 2.8.0
+Stable tag: 2.8.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -167,6 +167,11 @@ This plugin is provided by BlogLogistics as part of an active hosting, maintenan
 This notice does not restrict any rights granted under the GPL-3.0-or-later licence.
 
 == Changelog ==
+
+= 2.8.2 =
+* Add a scoped Night View with a #222222 background, readable typography, blue accents, dark editors, tables, controls and accessible status indicators across all plugin settings tabs.
+* Clarify cPanel subdomain setup: agents.example.com serves the separate /public_html/agent-discovery/ document root (for sites in public_html). Provide domain-specific instructions and public verification links.
+* Preserve the original DNS record names, agents hostname, agent-discovery folder, settings, endpoints and release workflow. No DNS changes are made.
 
 = 2.8.0 =
 * Add cached DNS-AID checks for the agents hostname, root and WWW SVCB/HTTPS records, DNSSEC authentication and public discovery JSON.

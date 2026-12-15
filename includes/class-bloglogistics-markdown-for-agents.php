@@ -2793,6 +2793,17 @@ final class BL_Markdown_For_Agents {
             return;
         }
 
+        // The Night View is limited to this plugin's own settings screen.
+        add_filter( 'admin_body_class', static function ( string $classes ): string {
+            return $classes . ' bl-mfa-night-view';
+        } );
+        wp_enqueue_style(
+            'bloglogistics-mfa-admin-night',
+            plugins_url( 'assets/admin-night.css', BLOGLOGISTICS_MFA_FILE ),
+            [],
+            BLOGLOGISTICS_MFA_VERSION
+        );
+
         $handle = 'bloglogistics-mfa-admin-live-verifier';
         wp_enqueue_script(
             $handle,
@@ -3356,7 +3367,7 @@ final class BL_Markdown_For_Agents {
         echo '<nav class="nav-tab-wrapper bl-mfa-tabs" aria-label="' . esc_attr__( 'Markdown for Agents sections', 'bloglogistics-markdown-for-agents' ) . '">';
         foreach ( $tabs as $tab => $label ) {
             $class = 'nav-tab' . ( $active_tab === $tab ? ' nav-tab-active' : '' );
-            echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( self::settings_url( $tab ) ) . '">' . esc_html( $label ) . '</a>';
+            echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( self::settings_url( $tab ) ) . '"' . ( $active_tab === $tab ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
         }
         echo '</nav>';
     }
@@ -4294,9 +4305,6 @@ final class BL_Markdown_For_Agents {
 
         echo '<div class="wrap bl-mfa-wrap">';
         echo '<h1>' . esc_html__( 'Markdown for Agents', 'bloglogistics-markdown-for-agents' ) . '</h1>';
-        echo '<style>
-            .bl-mfa-wrap{max-width:1400px}.bl-mfa-tabs{margin-bottom:18px}.bl-mfa-health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 20px;max-width:1250px}.bl-mfa-health-card{display:block;box-sizing:border-box;background:#fff;border:1px solid #c3c4c7;border-left-width:4px;border-radius:4px;padding:14px 16px;min-height:116px;text-decoration:none;color:#1d2327}.bl-mfa-health-card:hover{color:#1d2327;box-shadow:0 1px 4px rgba(0,0,0,.12)}.bl-mfa-health-card strong{display:block;font-size:26px;line-height:1.15;margin:5px 0}.bl-mfa-card-label{display:block;font-weight:600}.bl-mfa-card-detail{display:block;color:#50575e;margin-top:4px}.bl-mfa-card-links{display:block;margin-top:8px}.bl-mfa-card-links a{font-weight:600}.bl-mfa-card-healthy{border-left-color:#00a32a;background:#edfaef}.bl-mfa-card-problem{border-left-color:#d63638;background:#fcf0f1}.bl-mfa-card-review{border-left-color:#dba617;background:#fcf9e8}.bl-mfa-card-na{border-left-color:#c3c4c7;background:#f0f0f1}.bl-mfa-status{display:inline-block;border:1px solid transparent;border-radius:999px;padding:2px 8px;font-weight:600;line-height:1.5}.bl-mfa-status-healthy{background:#edfaef;border-color:#00a32a;color:#006b1b}.bl-mfa-status-problem{background:#fcf0f1;border-color:#d63638;color:#8a2424}.bl-mfa-status-review{background:#fcf9e8;border-color:#dba617;color:#755c00}.bl-mfa-status-na{background:#f0f0f1;border-color:#c3c4c7;color:#50575e}.bl-mfa-health-table td,.bl-mfa-health-table th{vertical-align:top}.bl-mfa-health-detail{display:block;color:#646970;margin-top:4px;line-height:1.4}.bl-mfa-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.bl-mfa-actions form{margin:0}.bl-mfa-primary-actions{padding:10px 0}.bl-mfa-code-wrap{word-break:break-word}.bl-mfa-table-wrap{overflow-x:auto}.bl-mfa-filters{margin:8px 0 6px}.bl-mfa-discovery-toggle{display:block;margin-top:8px;color:#50575e}.bl-mfa-overview-meta{display:flex;gap:24px;flex-wrap:wrap;margin:6px 0 12px;color:#50575e}.bl-mfa-status-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 14px}.bl-mfa-status-key strong{margin-right:2px}.bl-mfa-issue-list{list-style:disc;margin-left:2em}.bl-mfa-how-it-works{max-width:900px}.bl-mfa-health-table .row-actions{position:static}.bl-mfa-health-table code{font-size:12px}.bl-mfa-editor-wrap{max-width:1050px}.bl-mfa-text-editor{width:100%;min-height:560px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:13px;line-height:1.55;white-space:pre;tab-size:4}.bl-mfa-editor-meta{display:flex;gap:24px;flex-wrap:wrap;color:#50575e;margin:8px 0 14px}.bl-mfa-editor-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px}.bl-mfa-editor-actions .button{margin:0}.bl-mfa-markdown-help{max-width:760px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #72aee6;padding:14px 18px;margin-top:18px}.bl-mfa-markdown-help h3{margin-top:0}.bl-mfa-markdown-help pre{background:#f6f7f7;border:1px solid #dcdcde;padding:12px;overflow:auto}.bl-mfa-file-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}.bl-mfa-pagination-nav{margin:8px 0}.bl-mfa-per-page form{display:flex;align-items:center;gap:6px}.bl-mfa-per-page label{font-weight:600}.bl-mfa-pagination-nav .tablenav-pages{margin:0 0 0 auto}@media(max-width:782px){.bl-mfa-health-grid{grid-template-columns:1fr}.bl-mfa-overview-meta{display:block}.bl-mfa-overview-meta span{display:block;margin-bottom:5px}.bl-mfa-editor-meta{display:block}.bl-mfa-editor-meta span{display:block;margin-bottom:5px}}
-        </style>';
 
         echo '<div class="notice notice-info inline"><p><strong>' . esc_html__( 'Editorial control stays with you.', 'bloglogistics-markdown-for-agents' ) . '</strong> ';
         echo esc_html__( 'This plugin never generates or rewrites your curated content automatically. Its optional plain text editor saves only the Markdown or llms.txt text that an authorised administrator or editor explicitly enters.', 'bloglogistics-markdown-for-agents' );

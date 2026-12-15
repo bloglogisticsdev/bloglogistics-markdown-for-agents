@@ -1903,3 +1903,44 @@ msgstr ""
 msgid "Stored custom field:"
 msgstr ""
 
+msgid "Set up your discovery subdomain (cPanel example)"
+msgstr ""
+
+msgid "The subdomain is named agents. The separate folder it serves is named agent-discovery. These names are intentionally different."
+msgstr ""
+
+msgid "In cPanel, open Domains and choose Create A New Domain."
+msgstr ""
+
+msgid "Enter the following subdomain:"
+msgstr ""
+
+msgid "Clear the option to share the document root with the main domain. For a main site in public_html, set the separate document root to:"
+msgstr ""
+
+msgid "If cPanel already displays /public_html/ as the prefix, enter only agent-discovery in the field. For other hosting layouts, use agent-discovery inside the main website document root."
+msgstr ""
+
+msgid "Create the subdomain. Add the CNAME record shown below at your DNS provider and ensure the subdomain has a valid HTTPS certificate."
+msgstr ""
+
+msgid "Enable automatic discovery index maintenance above and save, or provide your own index.json. Configure your web server to serve index.json as the directory index, without directory listing. Verify both public URLs below return the same JSON, then add the SVCB records."
+msgstr ""
+
+msgid "Subdomain"
+msgstr ""
+
+msgid "Document root folder"
+msgstr ""
+
+msgid "Discovery file (relative to main website root)"
+msgstr ""
+
+msgid "Public discovery URLs"
+msgstr ""
+
+msgid "If your subdomain already works, do not recreate it. The plugin does not create subdomains, folders, certificates or DNS records. Other hosting control panels may use different field names."
+msgstr ""
+
+msgid "Use the following records in your authoritative DNS zone after configuring the agents subdomain in your hosting control panel. The CNAME name is agents, not agent-discovery. Verify HTTPS and the discovery index before publishing the SVCB records. Do not overwrite existing records for other services."
+msgstr ""

@@ -18,7 +18,11 @@
             row.appendChild(label);
             const badge = row.insertCell();
             badge.textContent = cfg.labels[item.status] || cfg.labels.unknown;
-            badge.style.fontWeight = '600';
+            badge.className = 'bl-mfa-dns-state-cell';
+            const marker = document.createElement('span');
+            marker.className = 'bl-mfa-status bl-mfa-status-' + ({ok: 'healthy', warning: 'review', unknown: 'na'}[item.status] || 'na');
+            marker.textContent = badge.textContent;
+            badge.replaceChildren(marker);
             const detail = row.insertCell();
             detail.textContent = item.detail;
             detail.style.overflowWrap = 'anywhere';
